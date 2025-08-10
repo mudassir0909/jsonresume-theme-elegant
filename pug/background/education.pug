@@ -15,16 +15,16 @@ unless _.isEmpty(resume.education)
                 p.clear-margin.relative
                   if !education_info.endDate
                     i.icon-circle.current-event(
-                      rel="tooltip",
+                      data-bs-toggle="tooltip",
                       title="Currently Pursuing",
-                      data-placement="left"
+                      data-bs-placement="left"
                     )
 
                   strong
                     |#{education_info.area}, #{education_info.studyType},&nbsp;
                   |#{education_info.institution}
 
-                p.text-muted(class=!education_info.gpa && _.isEmpty(education_info.courses) ? 'clear-margin' : '')
+                p.text-body-secondary(class=!education_info.gpa && _.isEmpty(education_info.courses) ? 'clear-margin' : '')
                   small
                     |#{education_info.startDate} - #{education_info.endDate || 'Present'}
                 i= education_info.gpa
@@ -32,5 +32,5 @@ unless _.isEmpty(resume.education)
                 unless _.isEmpty(education_info.courses)
                   .space-top.labels
                     each course in education_info.courses
-                      span.label.label-keyword!= course
+                      span.badge.badge-secondary!= course
 

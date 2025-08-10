@@ -55,11 +55,21 @@
         }
 
         @media (max-width: @screen-tablet) {
-            .make-xs-column(12);
+            // Bootstrap 5 equivalent: col-12
+            position: relative;
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            float: left;
         }
 
         @media (max-width: @screen-desktop) {
-            .make-sm-column(3);
+            // Bootstrap 5 equivalent: col-sm-3
+            position: relative;
+            width: 25%;
+            padding-right: 15px;
+            padding-left: 15px;
+            float: left;
             padding: 10px;
 
             .icon, .info {

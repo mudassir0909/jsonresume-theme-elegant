@@ -14,9 +14,9 @@ unless _.isEmpty(resume.work)
               p.clear-margin.relative
                 if !experience.endDate
                   i.icon-circle.current-event(
-                    rel="tooltip",
+                    data-bs-toggle="tooltip",
                     title="Currently Working",
-                    data-placement="left"
+                    data-bs-placement="left"
                   )
                 strong= experience.position
                 |,&nbsp;
@@ -25,7 +25,7 @@ unless _.isEmpty(resume.work)
                 else
                   |#{experience.name}
 
-              p.text-muted
+              p.text-body-secondary
                 small
                   span.space-right
                     |#{experience.startDate} - #{experience.endDate || 'Present'}

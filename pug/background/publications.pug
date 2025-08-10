@@ -22,7 +22,7 @@ unless _.isEmpty(resume.publications)
                       |#{publication.name + ', '}
                   |#{publication.publisher}
 
-                p.text-muted
+                p.text-body-secondary
                   small= 'Published on: ' + publication.releaseDate
 
                 .mop-wrapper!= publication.summary

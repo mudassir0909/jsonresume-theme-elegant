@@ -13,7 +13,7 @@ mixin render_links(profiles)
     a.fs-2x.social-link(
       href=profile.url,
       target="_blank",
-      data-toggle="tooltip",
+      data-bs-toggle="tooltip",
       title= resume.basics.name + " on " + profile.network,
       class="link-" + profile.label + " icon-" + profile.label)
       if profile.network.toLowerCase() == 'meetup'
@@ -29,11 +29,11 @@ mixin render_links(profiles)
         span.path7
         span.path8
 
-section.col-md-3.card-wrapper.profile-card-wrapper.affix
+section.col-md-3.card-wrapper.profile-card-wrapper.position-sticky
   .card.profile-card
     span.profile-pic-container
       .profile-pic
-        img.media-object.img-circle.center-block(
+        img.rounded-circle.mx-auto.d-block(
           data-src="holder.js/100x100",
           alt=resume.basics.name,
           src=resume.basics.picture,
@@ -41,7 +41,7 @@ section.col-md-3.card-wrapper.profile-card-wrapper.affix
 
       .name-and-profession.text-center
         h3(itemprop="name"): b= resume.basics.name
-        h5.text-muted(itemprop="jobTitle")= resume.basics.label
+        h5.text-body-secondary(itemprop="jobTitle")= resume.basics.label
 
     hr
 
@@ -66,10 +66,10 @@ section.col-md-3.card-wrapper.profile-card-wrapper.affix
         +render_links(resume.basics.top_five_profiles)
 
         if resume.basics.remaining_profiles.length > 0
-          button.btn.btn-default.btn-sm.btn-circle-sm.pull-right.js-profiles-collapse(
-            data-toggle="collapse",
-            data-target="#remaining-profiles")
+          button.btn.btn-secondary.btn-sm.btn-circle-sm.float-end.js-profiles-collapse(
+            data-bs-toggle="collapse",
+            data-bs-target="#remaining-profiles")
             i.icon-chevron-down.fs-lg
 
-          #remaining-profiles.collapse.text-left
+          #remaining-profiles.collapse.text-start
             +render_links(resume.basics.remaining_profiles)

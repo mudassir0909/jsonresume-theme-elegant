@@ -15,9 +15,9 @@ unless _.isEmpty(resume.volunteer)
                 p.clear-margin.relative
                   if !volunteer_info.endDate
                     i.icon-circle.current-event(
-                      rel="tooltip",
+                      data-bs-toggle="tooltip",
                       title="Currently Volunteering",
-                      data-placement="left"
+                      data-bs-placement="left"
                     )
 
                   strong= volunteer_info.position + ', '
@@ -26,7 +26,7 @@ unless _.isEmpty(resume.volunteer)
                   else
                     |#{volunteer_info.organization}
 
-                p.text-muted
+                p.text-body-secondary
                   small
                     |#{volunteer_info.startDate} - #{volunteer_info.endDate || 'Present'}
 

@@ -699,7 +699,7 @@ if (project.duration) {
 pug_html = pug_html + "\u003Cspan\u003E";
 ;pug_debug_line = 37;pug_debug_filename = "pug\u002Fbackground\u002Fprojects-experience.pug";
 pug_html = pug_html + "\u003Ci class=\"icon-clock mr-5\"\u003E\u003C\u002Fi\u003E";
-;pug_debug_line = 38;pug_debug_filename = "pug\u002Fbackground\u002Fprojects-experience.pug";
+;pug_debug_line = 38;pug_debug_filename = "pug\u002Fbackground\u002Fprojects-experience.pug";https://developers.google.com/fonts/faq
 pug_html = pug_html + (pug_escape(null == (pug_interp = project.duration) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 pug_html = pug_html + "\u003C\u002Fsmall\u003E\u003C\u002Fp\u003E";

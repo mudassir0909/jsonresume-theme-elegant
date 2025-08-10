@@ -267,7 +267,7 @@
 .labels {
   line-height: 2;
 }
-.label-keyword {
+.badge-secondary {
   display: inline-block;
   background: #7eb0db;
   color: white;
@@ -276,16 +276,16 @@
   border: 1px solid #357ebd;
   margin-right: 5px;
 }
-.label-keyword:last-child {
+.badge-secondary:last-child {
   margin-right: 0;
 }
-.label-keyword p {
+.badge-secondary p {
   margin: 0;
 }
-.label-keyword a {
+.badge-secondary a {
   color: white;
 }
-.label-keyword a:hover {
+.badge-secondary a:hover {
   text-decoration: none;
 }
 .link-disguise {

@@ -23,7 +23,12 @@
 
     .contact-details {
         .detail {
-            .make-xs-column(3);
+            // Bootstrap 5 equivalent: col-3
+            position: relative;
+            width: 25%;
+            padding-right: 15px;
+            padding-left: 15px;
+            float: left;
             padding: 0;
         }
     }

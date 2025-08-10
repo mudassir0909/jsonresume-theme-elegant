@@ -14,9 +14,9 @@ unless _.isEmpty(resume.projects)
               p.clear-margin.relative
                 if !project.endDate
                   i.icon-circle.current-event(
-                    rel="tooltip",
+                    data-bs-toggle="tooltip",
                     title="Currently Working",
-                    data-placement="left"
+                    data-bs-placement="left"
                   )
                 if project.url
                   a(href=project.url, target="_blank")
@@ -27,7 +27,7 @@ unless _.isEmpty(resume.projects)
                   span
                     |,&nbsp;#{project.entity}
 
-              p.text-muted
+              p.text-body-secondary
                 small
                   span.space-right
                     |#{project.startDate} - #{project.endDate || 'Present'}

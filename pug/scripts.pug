@@ -1,5 +1,5 @@
-script(src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js")
-script(src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.6/js/bootstrap.min.js")
+script(src="https://code.jquery.com/jquery-3.7.1.slim.min.js")
+script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js")
 
 script.
   $(function () {
@@ -9,29 +9,37 @@ script.
     };
 
     $( ".background-card" ).css( "min-height", window.screen.availHeight + "px" );
-    $( "[data-toggle=tooltip]" ).tooltip();
+    // Initialize Bootstrap 5 tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
     $( '.js-floating-nav-trigger' ).on( 'click', function(e) {
       e.preventDefault();
       toggleFloatingMenu();
     });
     $( '.js-floating-nav a' ).on( 'click', toggleFloatingMenu );
 
-    $("#remaining-profiles").on('show.bs.collapse', function() {
-      $( '.js-profiles-collapse > i' )
-        .removeClass( 'icon-chevron-down' )
-        .addClass( 'icon-chevron-up' );
-    });
+    // Bootstrap 5 collapse events
+    var remainingProfiles = document.getElementById('remaining-profiles');
+    if (remainingProfiles) {
+      remainingProfiles.addEventListener('show.bs.collapse', function () {
+        $( '.js-profiles-collapse > i' )
+          .removeClass( 'icon-chevron-down' )
+          .addClass( 'icon-chevron-up' );
+      });
 
-    $("#remaining-profiles").on('hidden.bs.collapse', function() {
-      $( '.js-profiles-collapse > i' )
-        .removeClass( 'icon-chevron-up' )
-        .addClass( 'icon-chevron-down' );
-    });
+      remainingProfiles.addEventListener('hide.bs.collapse', function () {
+        $( '.js-profiles-collapse > i' )
+          .removeClass( 'icon-chevron-up' )
+          .addClass( 'icon-chevron-down' );
+      });
+    }
   });
 
 script.
   WebFontConfig = {
-    google: { families: [ 'Lato:300,400,700:latin' ] }
+    google: { families: [ 'Roboto:300,400,700' ] }
   };
   (function() {
     var wf = document.createElement('script');
