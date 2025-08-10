@@ -1,0 +1,96 @@
+{
+  "basics": {
+    "name": "John Doe",
+    "label": "Software Developer",
+    "email": "john@example.com",
+    "phone": "(555) 123-4567",
+    "website": "https://johndoe.com",
+    "summary": "Experienced software developer with expertise in full-stack development",
+    "location": {
+      "address": "123 Main St",
+      "city": "San Francisco",
+      "region": "CA",
+      "postalCode": "94102",
+      "countryCode": "US"
+    },
+    "profiles": []
+  },
+  "work": [
+    {
+      "name": "Tech Corp",
+      "url": "https://techcorp.com",
+      "positions": [
+        {
+          "title": "Senior Software Engineer",
+          "startDate": "2022-01-01",
+          "endDate": "2024-01-01",
+          "summary": "Led development of microservices architecture and mentored junior developers",
+          "highlights": [
+            "Reduced deployment time by 50% through CI/CD improvements",
+            "Mentored team of 5 junior developers",
+            "Architected scalable microservices handling 1M+ requests/day"
+          ]
+        },
+        {
+          "title": "Software Engineer",
+          "startDate": "2020-06-01",
+          "endDate": "2021-12-31",
+          "summary": "Developed features for the core product platform",
+          "highlights": [
+            "Implemented real-time notification system",
+            "Improved API response time by 30%",
+            "Led migration from monolith to microservices"
+          ]
+        },
+        {
+          "title": "Junior Software Engineer",
+          "startDate": "2019-01-15",
+          "endDate": "2020-05-31",
+          "summary": "Contributed to frontend and backend development",
+          "highlights": [
+            "Built responsive UI components using React",
+            "Developed RESTful APIs using Node.js",
+            "Participated in agile development process"
+          ]
+        }
+      ]
+    },
+    {
+      "position": "Freelance Developer",
+      "name": "Self-Employed",
+      "url": "https://johndoe.com",
+      "startDate": "2018-01-01",
+      "endDate": "2018-12-31",
+      "summary": "Provided web development services to various clients",
+      "highlights": [
+        "Delivered 10+ projects on time and within budget",
+        "Built e-commerce platform processing $500K+ in transactions",
+        "Maintained 5-star rating on freelance platforms"
+      ]
+    },
+    {
+      "name": "StartupXYZ",
+      "url": "https://startupxyz.com",
+      "positions": [
+        {
+          "title": "Full Stack Developer Intern",
+          "startDate": "2017-06-01",
+          "endDate": "2017-12-31",
+          "summary": "Internship focused on full-stack web development",
+          "highlights": [
+            "Developed features for MVP product launch",
+            "Learned modern web development practices",
+            "Worked directly with founders on product strategy"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [],
+  "education": [],
+  "awards": [],
+  "publications": [],
+  "languages": [],
+  "interests": [],
+  "references": []
+}

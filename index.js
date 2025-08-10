@@ -62,28 +62,58 @@ function render(resume) {
     });
 
     _(resume.work).forEach(work_info => {
-        const start_date = moment(work_info.startDate, 'YYYY-MM-DD');
-        const end_date = moment(work_info.endDate, 'YYYY-MM-DD');
-        const can_calculate_period = start_date.isValid() && end_date.isValid();
+        // Check if this is the new format with positions array
+        if (work_info.positions && Array.isArray(work_info.positions)) {
+            // Process each position within the company
+            _(work_info.positions).forEach(position => {
+                const start_date = moment(position.startDate, 'YYYY-MM-DD');
+                const end_date = moment(position.endDate, 'YYYY-MM-DD');
+                const can_calculate_period = start_date.isValid() && end_date.isValid();
 
-        if (can_calculate_period) {
-            work_info.duration = work_info.endDate != null && end_date.isValid()
-            ? moment.preciseDiff(start_date, end_date)
-            : moment.preciseDiff(start_date, moment());
+                if (can_calculate_period) {
+                    position.duration = position.endDate != null && end_date.isValid()
+                    ? moment.preciseDiff(start_date, end_date)
+                    : moment.preciseDiff(start_date, moment());
+                }
+
+                if (start_date.isValid()) {
+                    position.startDate = utils.getFormattedDate(start_date);
+                }
+
+                if (end_date.isValid()) {
+                    position.endDate = utils.getFormattedDate(end_date);
+                }
+
+                position.summary = convertMarkdown(position.summary);
+
+                position.highlights = _(position.highlights)
+                    .map(highlight => convertMarkdown(highlight));
+            });
+        } else {
+            // Handle old format (backward compatibility)
+            const start_date = moment(work_info.startDate, 'YYYY-MM-DD');
+            const end_date = moment(work_info.endDate, 'YYYY-MM-DD');
+            const can_calculate_period = start_date.isValid() && end_date.isValid();
+
+            if (can_calculate_period) {
+                work_info.duration = work_info.endDate != null && end_date.isValid()
+                ? moment.preciseDiff(start_date, end_date)
+                : moment.preciseDiff(start_date, moment());
+            }
+
+            if (start_date.isValid()) {
+              work_info.startDate = utils.getFormattedDate(start_date);
+            }
+
+            if (end_date.isValid()) {
+              work_info.endDate = utils.getFormattedDate(end_date);
+            }
+
+            work_info.summary = convertMarkdown(work_info.summary);
+
+            work_info.highlights = _(work_info.highlights)
+                .map(highlight => convertMarkdown(highlight));
         }
-
-        if (start_date.isValid()) {
-          work_info.startDate = utils.getFormattedDate(start_date);
-        }
-
-        if (end_date.isValid()) {
-          work_info.endDate = utils.getFormattedDate(end_date);
-        }
-
-        work_info.summary = convertMarkdown(work_info.summary);
-
-        work_info.highlights = _(work_info.highlights)
-            .map(highlight => convertMarkdown(highlight));
     });
 
     _(resume.skills).forEach(skill_info => {

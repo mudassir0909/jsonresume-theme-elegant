@@ -11,33 +11,73 @@ unless _.isEmpty(resume.work)
         each experience in resume.work
           li.card.card-nested.clearfix
             .content
-              p.clear-margin.relative
-                if !experience.endDate
-                  i.icon-circle.current-event(
-                    data-bs-toggle="tooltip",
-                    title="Currently Working",
-                    data-bs-placement="left"
-                  )
-                strong= experience.position
-                |,&nbsp;
-                if experience.url
-                  a(href=experience.url, target="_blank")= experience.name
-                else
-                  |#{experience.name}
+              //- Check if this is new format (with positions array) or old format
+              if experience.positions && experience.positions.length > 0
+                //- New format: Company with multiple positions
+                p.clear-margin
+                  strong.text-uppercase
+                    if experience.url
+                      a(href=experience.url, target="_blank")= experience.name
+                    else
+                      |#{experience.name}
+                
+                //- Iterate through positions within the company
+                each position, index in experience.positions
+                  .position-block(style=index > 0 ? "border-top: 1px solid #e0e0e0; margin-top: 15px; padding-top: 15px;" : "margin-top: 10px;")
+                    p.clear-margin.relative
+                      if !position.endDate
+                        i.icon-circle.current-event(
+                          data-bs-toggle="tooltip",
+                          title="Currently Working",
+                          data-bs-placement="left"
+                        )
+                      strong= position.title
+                    
+                    p.text-body-secondary
+                      small
+                        span.space-right
+                          |#{position.startDate} - #{position.endDate || 'Present'}
+                        
+                        if position.duration
+                          span
+                            i.icon-clock.mr-5
+                            |#{position.duration}
+                    
+                    .mop-wrapper.space-bottom!= position.summary
+                    
+                    unless _.isEmpty(position.highlights)
+                      ul
+                        each highlight in position.highlights
+                          li.mop-wrapper!= highlight
+              else
+                //- Old format: Single position entry (backward compatibility)
+                p.clear-margin.relative
+                  if !experience.endDate
+                    i.icon-circle.current-event(
+                      data-bs-toggle="tooltip",
+                      title="Currently Working",
+                      data-bs-placement="left"
+                    )
+                  strong= experience.position
+                  |,&nbsp;
+                  if experience.url
+                    a(href=experience.url, target="_blank")= experience.name
+                  else
+                    |#{experience.name}
 
-              p.text-body-secondary
-                small
-                  span.space-right
-                    |#{experience.startDate} - #{experience.endDate || 'Present'}
+                p.text-body-secondary
+                  small
+                    span.space-right
+                      |#{experience.startDate} - #{experience.endDate || 'Present'}
 
-                  if experience.duration
-                    span
-                      i.icon-clock.mr-5
-                      |#{experience.duration}
+                    if experience.duration
+                      span
+                        i.icon-clock.mr-5
+                        |#{experience.duration}
 
-              .mop-wrapper.space-bottom!= experience.summary
+                .mop-wrapper.space-bottom!= experience.summary
 
-              unless _.isEmpty(experience.highlights)
-                ul
-                  each highlight in experience.highlights
-                    li.mop-wrapper!= highlight
+                unless _.isEmpty(experience.highlights)
+                  ul
+                    each highlight in experience.highlights
+                      li.mop-wrapper!= highlight
